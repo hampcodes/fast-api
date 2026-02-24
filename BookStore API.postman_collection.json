@@ -1,0 +1,707 @@
+{
+  "info": {
+    "_postman_id": "c66d98d6-9f24-4243-a1f3-22541263758b",
+    "name": "BookStore API",
+    "description": "Colección de pruebas",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "6246033"
+  },
+  "item": [
+    {
+      "name": "CRUD Básico",
+      "item": [
+        {
+          "name": "1. Crear libro",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Clean Code\",\n    \"author\": \"Robert Martin\",\n    \"price\": 45.99\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/books",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books"
+              ]
+            },
+            "description": "Respuesta esperada: 201 Created."
+          },
+          "response": []
+        },
+        {
+          "name": "2. Crear segundo libro",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"The Pragmatic Programmer\",\n    \"author\": \"David Thomas\",\n    \"price\": 52.00\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/books",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "3. Crear tercer libro",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Clean Architecture\",\n    \"author\": \"Robert Martin\",\n    \"price\": 38.50\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/books",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books"
+              ]
+            },
+            "description": "Mismo autor que libro 1."
+          },
+          "response": []
+        },
+        {
+          "name": "4. Crear cuarto libro",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Design Patterns\",\n    \"author\": \"Gang of Four\",\n    \"price\": 65.00\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/books",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books"
+              ]
+            },
+            "description": "Precio alto para probar filtros."
+          },
+          "response": []
+        },
+        {
+          "name": "5. Listar todos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/books",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books"
+              ]
+            },
+            "description": "GET /books original. Devuelve array completo."
+          },
+          "response": []
+        },
+        {
+          "name": "6. Obtener por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/books/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "7. Libro inexistente (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/books/999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books",
+                "999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "8. Actualizar libro",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Clean Code - 2nd Edition\",\n    \"author\": \"Robert C. Martin\",\n    \"price\": 49.99\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/books/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "9. Eliminar libro",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/books/4",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books",
+                "4"
+              ]
+            },
+            "description": "Respuesta: 204 No Content."
+          },
+          "response": []
+        },
+        {
+          "name": "10. Datos inválidos (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Test\",\n    \"price\": \"no es número\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/books",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books"
+              ]
+            },
+            "description": "Falta author, price inválido. Respuesta: 422."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Filtros (/books/filter)",
+      "item": [
+        {
+          "name": "Filtrar por autor",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/books/filter?author=martin",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books",
+                "filter"
+              ],
+              "query": [
+                {
+                  "key": "author",
+                  "value": "martin"
+                }
+              ]
+            },
+            "description": "Búsqueda parcial case-insensitive. Devuelve libros de Robert Martin."
+          },
+          "response": []
+        },
+        {
+          "name": "Filtrar por título",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/books/filter?title=clean",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books",
+                "filter"
+              ],
+              "query": [
+                {
+                  "key": "title",
+                  "value": "clean"
+                }
+              ]
+            },
+            "description": "Devuelve Clean Code y Clean Architecture."
+          },
+          "response": []
+        },
+        {
+          "name": "Filtrar por rango de precio",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/books/filter?min_price=40&max_price=60",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books",
+                "filter"
+              ],
+              "query": [
+                {
+                  "key": "min_price",
+                  "value": "40"
+                },
+                {
+                  "key": "max_price",
+                  "value": "60"
+                }
+              ]
+            },
+            "description": "Libros con precio entre 40 y 60."
+          },
+          "response": []
+        },
+        {
+          "name": "Filtrar por precio mínimo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/books/filter?min_price=50",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books",
+                "filter"
+              ],
+              "query": [
+                {
+                  "key": "min_price",
+                  "value": "50"
+                }
+              ]
+            },
+            "description": "Libros con precio >= 50."
+          },
+          "response": []
+        },
+        {
+          "name": "Filtros combinados (autor + precio)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/books/filter?author=martin&min_price=40",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books",
+                "filter"
+              ],
+              "query": [
+                {
+                  "key": "author",
+                  "value": "martin"
+                },
+                {
+                  "key": "min_price",
+                  "value": "40"
+                }
+              ]
+            },
+            "description": "Martin con precio >= 40. Filtros combinados con AND."
+          },
+          "response": []
+        },
+        {
+          "name": "Filtro sin resultados",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/books/filter?author=shakespeare",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books",
+                "filter"
+              ],
+              "query": [
+                {
+                  "key": "author",
+                  "value": "shakespeare"
+                }
+              ]
+            },
+            "description": "Autor inexistente. Devuelve array vacío []."
+          },
+          "response": []
+        },
+        {
+          "name": "Sin filtros (todos)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/books/filter",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books",
+                "filter"
+              ]
+            },
+            "description": "Sin parámetros. Devuelve todos los libros (ningún filtro aplicado)."
+          },
+          "response": []
+        },
+        {
+          "name": "Precio negativo rechazado (422)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/books/filter?min_price=-5",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books",
+                "filter"
+              ],
+              "query": [
+                {
+                  "key": "min_price",
+                  "value": "-5"
+                }
+              ]
+            },
+            "description": "ge=0 rechaza valores negativos. Respuesta: 422."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Paginación (/books/paginate)",
+      "item": [
+        {
+          "name": "Página 1 (por defecto)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/books/paginate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books",
+                "paginate"
+              ]
+            },
+            "description": "Sin parámetros. Usa page=1 y size=10 por defecto. Respuesta incluye data, total, page, size, pages."
+          },
+          "response": []
+        },
+        {
+          "name": "Página 1 (2 por página)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/books/paginate?page=1&size=2",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books",
+                "paginate"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "size",
+                  "value": "2"
+                }
+              ]
+            },
+            "description": "Primeros 2 libros. Verifica que pages muestre el total correcto."
+          },
+          "response": []
+        },
+        {
+          "name": "Página 2 (2 por página)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/books/paginate?page=2&size=2",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books",
+                "paginate"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "2"
+                },
+                {
+                  "key": "size",
+                  "value": "2"
+                }
+              ]
+            },
+            "description": "Siguientes 2 libros."
+          },
+          "response": []
+        },
+        {
+          "name": "Página 3 (2 por página)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/books/paginate?page=3&size=2",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books",
+                "paginate"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "3"
+                },
+                {
+                  "key": "size",
+                  "value": "2"
+                }
+              ]
+            },
+            "description": "Última página si hay 4 libros."
+          },
+          "response": []
+        },
+        {
+          "name": "Página vacía",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/books/paginate?page=99&size=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books",
+                "paginate"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "99"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Página que no existe. data: [] pero total con número real."
+          },
+          "response": []
+        },
+        {
+          "name": "1 resultado por página",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/books/paginate?page=1&size=1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books",
+                "paginate"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "size",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Solo 1 libro por página. pages debe ser igual a total."
+          },
+          "response": []
+        },
+        {
+          "name": "Página 0 rechazada (422)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/books/paginate?page=0",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books",
+                "paginate"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                }
+              ]
+            },
+            "description": "ge=1 rechaza página 0. Respuesta: 422."
+          },
+          "response": []
+        },
+        {
+          "name": "Size 0 rechazado (422)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/books/paginate?size=0",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books",
+                "paginate"
+              ],
+              "query": [
+                {
+                  "key": "size",
+                  "value": "0"
+                }
+              ]
+            },
+            "description": "ge=1 rechaza size 0. Respuesta: 422."
+          },
+          "response": []
+        },
+        {
+          "name": "Size mayor a 100 rechazado (422)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/books/paginate?size=200",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books",
+                "paginate"
+              ],
+              "query": [
+                {
+                  "key": "size",
+                  "value": "200"
+                }
+              ]
+            },
+            "description": "le=100 rechaza size > 100. Respuesta: 422."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    }
+  ]
+}
